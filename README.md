@@ -46,7 +46,8 @@ On openSUSE, this should satisfy most/all dependencies:
     ./configure
     make
     make check
-    make install
+    sudo make install
+    sudo ldconfig
 
 ## Usage
 
