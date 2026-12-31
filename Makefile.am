@@ -40,6 +40,13 @@ bin_PROGRAMS		= stoken
 stoken_SOURCES		= src/cli.c src/common.c
 stoken_LDADD		= $(LDADD) $(CRYPTO_LIBS) libstoken.la
 
+stoken_CFLAGS = $(AM_CFLAGS)
+if HAVE_CTKIP
+stoken_SOURCES += src/ctkip.c
+stoken_CFLAGS += $(CTKIP_CFLAGS)
+stoken_LDADD += $(CTKIP_LIBS) $(LIBXML2_LIBS)
+endif
+
 if ENABLE_GUI
 bin_PROGRAMS		+= stoken-gui
 stoken_gui_SOURCES	= src/gui.c src/common.c
@@ -65,7 +72,7 @@ ui_DATA			= gui/tokencode-small.ui \
 endif
 
 dist_doc_DATA		= examples/libstoken-test.c examples/sdtid-test.pl \
-			  README.md
+			  README.md COPYING.CTKIP
 
 dist_noinst_SCRIPTS	= autogen.sh
 
@@ -90,6 +97,10 @@ TESTS			= tests/export-android-v2.pipe \
 			  tests/tokencode-sdtid.pipe \
 			  tests/mac-align.pipe
 
+if TEST_CTKIP
+TESTS += tests/ctkip.py
+endif
+
 PIPE_LOG_COMPILER	= $(srcdir)/tests/pipe-wrapper.sh
 dist_check_SCRIPTS	= $(TESTS) $(PIPE_LOG_COMPILER)
 
@@ -108,6 +119,7 @@ winpkg: $(bin_PROGRAMS)
 	rm -rf winpkg
 	mkdir winpkg
 	cp .libs/stoken.exe winpkg/
+	cp $(srcdir)/COPYING.CTKIP winpkg/
 if ENABLE_GUI
 	cp .libs/stoken-gui.exe winpkg/
 	cp `./win32deps.pl .libs/stoken-gui.exe` winpkg/

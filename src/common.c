@@ -43,7 +43,7 @@
 int opt_random, opt_keep_password, opt_blocks, opt_iphone, opt_android,
 	opt_v3, opt_show_qr, opt_seed, opt_sdtid, opt_small, opt_next, opt_both;
 int opt_debug, opt_version, opt_help, opt_batch, opt_force, opt_stdin;
-char *opt_rcfile, *opt_file, *opt_token, *opt_devid, *opt_password,
+char *opt_ctkip, *opt_rcfile, *opt_file, *opt_token, *opt_devid, *opt_password,
      *opt_pin, *opt_use_time, *opt_new_password, *opt_new_devid,
      *opt_new_pin, *opt_template, *opt_qr;
 struct securid_token *current_token;
@@ -137,6 +137,7 @@ enum {
 	OPT_NEW_PIN,
 	OPT_TEMPLATE,
 	OPT_QR,
+	OPT_CTKIP,
 };
 
 static const struct option long_opts[] = {
@@ -163,6 +164,7 @@ static const struct option long_opts[] = {
 
 	/* all remaining options are for CLI only */
 #define FINAL_GUI_OPTION	"help"
+	{ "ctkip",          1, NULL,                    OPT_CTKIP         },
 
 	{ "batch",          0, NULL,                    'b'               },
 
@@ -216,6 +218,9 @@ static void usage_cli(void)
 	puts("Common operations:");
 	puts("");
 	puts("  stoken [ tokencode ] [ --stdin ] [ --next ]");
+#ifdef HAVE_CTKIP
+	puts("  stoken import --ctkip=<https_url> [ --force ]");
+#endif
 	puts("  stoken import { --token=<token_string> | --file=<token_file> } [ --force ]");
 	puts("  stoken setpass");
 	puts("  stoken setpin");
@@ -269,6 +274,7 @@ char *parse_cmdline(int argc, char **argv, int is_gui)
 
 		switch (ret) {
 		case 'r': opt_rcfile = optarg; break;
+		case OPT_CTKIP: opt_ctkip = optarg; break;
 		case 'i': opt_file = optarg; break;
 		case 't': opt_token = optarg; break;
 		case 'p': opt_password = optarg; break;
@@ -397,6 +403,15 @@ int common_init(char *cmd)
 	do {
 		t = xzalloc(sizeof(struct securid_token));
 
+		if (opt_ctkip) {
+#ifndef HAVE_CTKIP
+			die("error: built without CT-KIP support\n");
+#endif
+			if (!is_import || opt_token || opt_file || opt_random)
+				die("error: use --ctkip alone as the import source\n");
+			current_token = t;
+			break;
+		}
 		if (opt_token) {
 			rc = __stoken_parse_and_decode_token(opt_token, t, 1);
 			if (rc != ERR_NONE)

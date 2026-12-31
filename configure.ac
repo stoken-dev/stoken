@@ -133,6 +133,19 @@ AM_CONDITIONAL([ENABLE_GUI], [test $enable_gui = yes])
 
 PKG_CHECK_MODULES([LIBXML2], [libxml-2.0])
 
+AC_ARG_ENABLE([ctkip], AS_HELP_STRING([--disable-ctkip],
+    [omit CT-KIP provisioning from the CLI]), [], [enable_ctkip=auto])
+AS_IF([test "x$enable_ctkip" != xno], [
+    PKG_CHECK_MODULES([CTKIP], [libcurl >= 7.85 libcrypto >= 3.0],
+        [enable_ctkip=yes
+         AC_DEFINE([HAVE_CTKIP], [1], [Build CT-KIP provisioning])],
+        [AS_IF([test "x$enable_ctkip" = xyes], [AC_MSG_ERROR([$CTKIP_PKG_ERRORS])])
+         enable_ctkip=no])
+])
+AC_PATH_PROG([PYTHON3], [python3])
+AM_CONDITIONAL([TEST_CTKIP], [test "x$enable_ctkip" = xyes && test -n "$PYTHON3"])
+AM_CONDITIONAL([HAVE_CTKIP], [test "x$enable_ctkip" = xyes])
+
 # crypto library (prefer tomcrypt if unspecified)
 
 AC_ARG_WITH([tomcrypt], [AS_HELP_STRING([--with-tomcrypt],

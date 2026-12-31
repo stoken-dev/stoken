@@ -26,6 +26,7 @@ tokens.  The project includes several components:
 
  * libtomcrypt or nettle
  * libxml2
+ * libcurl 7.85+ and OpenSSL libcrypto 3.0+ (optional, for CT-KIP import)
  * libgtk3.0 (required for stoken-gui only)
 
 If you are building from Git, you'll need to install autoconf / automake /
@@ -36,11 +37,16 @@ On Debian or Ubuntu, this should satisfy most/all dependencies:
 
     sudo apt-get install libgtk-3-dev libtomcrypt-dev libxml2-dev autoconf automake libtool build-essential
 
+For CT-KIP provisioning, also install `libcurl4-openssl-dev` and `libssl-dev`.
+
 On openSUSE, this should satisfy most/all dependencies:
 
     sudo zypper install gtk3-devel libtomcrypt-devel libxml2-devel autoconf automake libtool gcc gcc-c++ make
 
 ### Compile instructions
+
+Configure detects CT-KIP dependencies automatically. Use `./configure --enable-ctkip`
+to require support or `--disable-ctkip` to omit it.
 
     ./autogen.sh  # from Git only; not necessary if building from tarball
     ./configure
@@ -48,9 +54,18 @@ On openSUSE, this should satisfy most/all dependencies:
     make check
     make install
 
+### Optional CT-KIP integration test
+
+stoken's built-in CT-KIP client is based on
+[dlenski/rsa_ct_kip](https://github.com/dlenski/rsa_ct_kip).
+To run the HTTPS integration test against that project's fake server,
+install Python 3, Flask, PyCryptodome and the `openssl` command, then run
+`PYTHONPATH=/path/to/rsa_ct_kip make check` from the stoken build directory.
+
 ## Usage
 
-First, import a token from a raw string or an "sdtid" XML file:
+If you have a token string or an "sdtid" XML file, import it with one of
+these commands:
 
     stoken import --token 2000123456...
     stoken import --token com.rsa.securid.iphone://ctf?ctfData=2000123456...
@@ -58,6 +73,19 @@ First, import a token from a raw string or an "sdtid" XML file:
 
 This will prompt for an optional password, so that your seed is encrypted
 on disk.
+
+If you have a CT-KIP activation URL and code, import your token using
+the URL your administrator provided:
+
+    stoken import --ctkip=https://server.example.com/ctkip/services/CtkipService
+
+stoken prompts you to choose and confirm a local password, then asks for
+the activation code.
+
+For a private CA, set `CURL_CA_BUNDLE` to its PEM bundle.
+Provisioning can consume a single-use code, so check that your destination
+is writable first. To save a separate token, add `--rcfile=PATH`.
+You can subsequently use `stoken export --sdtid` to generate XML.
 
 Next, use the CLI or GUI to show the current tokencode:
 
