@@ -36,6 +36,10 @@ On Debian or Ubuntu, this should satisfy most/all dependencies:
 
     sudo apt-get install libgtk-3-dev libtomcrypt-dev libxml2-dev autoconf automake libtool build-essential
 
+On openSUSE, this should satisfy most/all dependencies:
+
+    sudo zypper install gtk3-devel libtomcrypt-devel libxml2-devel autoconf automake libtool gcc gcc-c++ make
+
 ### Compile instructions
 
     ./autogen.sh  # from Git only; not necessary if building from tarball
