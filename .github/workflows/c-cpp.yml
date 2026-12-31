@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Install nettle
       run: |
         sudo apt-get -y install nettle-dev
@@ -27,7 +27,7 @@ jobs:
     - name: make distcheck
       run: make distcheck
     - name: Upload artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: tarball
         path: ./*.tar.*
@@ -36,11 +36,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Install dependencies
         run: |
           brew update
-          brew install autoconf automake libtool nettle pkg-config gtk+3 gnome-icon-theme hicolor-icon-theme
+          brew install autoconf automake libtool nettle pkg-config gtk+3 adwaita-icon-theme hicolor-icon-theme
       - name: Build
         run: |
           export LIBTOOL=glibtool

@@ -103,7 +103,7 @@ variants may work too:
  * Install [Homebrew](http://brew.sh/)
  * Install [XQuartz](http://xquartz.macosforge.org/) to support GTK+3
  * Use Homebrew to satisfy dependencies: <code>brew install git autoconf
-   automake libtool nettle pkg-config gtk+3 gnome-icon-theme
+   automake libtool nettle pkg-config gtk+3 adwaita-icon-theme
    hicolor-icon-theme</code>
  * Use OSX's builtin libxml2 (no action needed)
 
