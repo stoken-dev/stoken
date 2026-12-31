@@ -40,6 +40,13 @@ bin_PROGRAMS		= stoken
 stoken_SOURCES		= src/cli.c src/common.c
 stoken_LDADD		= $(LDADD) $(CRYPTO_LIBS) libstoken.la
 
+stoken_CFLAGS = $(AM_CFLAGS)
+if HAVE_CTKIP
+stoken_SOURCES += src/ctkip.c
+stoken_CFLAGS += $(CTKIP_CFLAGS)
+stoken_LDADD += $(CTKIP_LIBS) $(LIBXML2_LIBS)
+endif
+
 if ENABLE_GUI
 bin_PROGRAMS		+= stoken-gui
 stoken_gui_SOURCES	= src/gui.c src/common.c
@@ -89,6 +96,10 @@ TESTS			= tests/export-android-v2.pipe \
 			  tests/tokencode-v4.pipe \
 			  tests/tokencode-sdtid.pipe \
 			  tests/mac-align.pipe
+
+if TEST_CTKIP
+TESTS += tests/ctkip.py
+endif
 
 PIPE_LOG_COMPILER	= $(srcdir)/tests/pipe-wrapper.sh
 dist_check_SCRIPTS	= $(TESTS) $(PIPE_LOG_COMPILER)

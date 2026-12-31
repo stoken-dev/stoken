@@ -70,12 +70,13 @@ extern int opt_random, opt_keep_password, opt_blocks, opt_iphone, opt_android,
 extern int opt_debug, opt_version, opt_help, opt_batch, opt_force, opt_stdin;
 
 /* string arguments */
-extern char *opt_rcfile, *opt_file, *opt_token, *opt_devid, *opt_password,
+extern char *opt_ctkip, *opt_rcfile, *opt_file, *opt_token, *opt_devid, *opt_password,
 	    *opt_pin, *opt_use_time, *opt_new_password, *opt_new_devid,
 	    *opt_new_pin, *opt_template, *opt_qr;
 
 /* token read from .stokenrc, if available */
 struct securid_token;
 extern struct securid_token *current_token;
+void ctkip_import(struct securid_token *t, const char *url, const char *code);
 
 #endif /* !__STOKEN_COMMON_H__ */

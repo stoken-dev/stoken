@@ -10,7 +10,7 @@ stoken \- software token for cryptographic authentication
 [\fB\-\-next\fP] [\fIopts\fP]
 .PP
 \fBstoken\fP \fBimport\fP
-{\fB\-\-file=\fP\fIfile\fP | \fB\-\-token=\fP\fItoken_string\fP}
+{\fB\-\-file=\fP\fIfile\fP | \fB\-\-token=\fP\fItoken_string\fP | \fB\-\-ctkip=\fP\fIhttps_url\fP}
 [\fB\-\-force\fP] [\fIopts\fP]
 .PP
 \fBstoken\fP \fBsetpin\fP [\fIopts\fP]
@@ -43,6 +43,13 @@ Use \fBstoken import\fP to decode a token string and write it into
 depending on what options your administrator used to create the token.
 The token string can be provided on the command line, or read from a
 text file.
+.PP
+With CT-KIP support enabled, use
+\fBstoken import \-\-ctkip=\fP\fIhttps_url\fP to provision a token
+from your administrator's HTTPS endpoint.  Enter the new local password
+first, then the activation code when prompted.  The server may consume
+the code even if saving the token later fails.  Set \fBCURL_CA_BUNDLE\fP
+to a PEM file to trust a private certificate authority.
 .PP
 \fBstoken\fP will autodetect the following types of token strings:
 .TP
@@ -220,7 +227,8 @@ When generating a tokencode that requires \fIeither\fP a password or PIN,
 read the password or PIN as single line from standard input.  This is
 intended to allow external programs to call \fIstoken\fP to generate
 single-use passwords without user intervention; see \fBNON-INTERACTIVE USE\fP
-below.
+below.  For CT-KIP import, this option reads the activation code when
+\fB\-\-new-password\fP supplies the local password.
 .TP
 \fB\-\-force\fP, \fB\-f\fP
 Override token expiration date checks (for \fBtokencode\fP) or token

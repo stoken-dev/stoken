@@ -488,16 +488,28 @@ int main(int argc, char **argv)
 			warn("warning: token expires in %d day%s\n", days_left,
 				days_left == 1 ? "" : "s");
 	} else if (!strcmp(cmd, "import")) {
-		char *pass;
+		char *pass = NULL;
 
-		unlock_token(t, 0, &pass);
+		if (!opt_ctkip)
+			unlock_token(t, 0, &pass);
 		if (!opt_keep_password) {
 			pass = xmalloc(BUFLEN);
 			request_new_pass(pass);
 		}
 
+#ifdef HAVE_CTKIP
+		if (opt_ctkip) {
+			char code[BUFLEN];
+
+			prompt("Enter CT-KIP activation code: ");
+			read_user_input(code, sizeof(code), 1);
+			ctkip_import(t, opt_ctkip, code);
+		}
+#endif
 		t->is_smartphone = 0;
-		securid_encode_token(t, pass, opt_new_devid, 2, buf);
+		rc = securid_encode_token(t, pass, opt_new_devid, 2, buf);
+		if (rc != ERR_NONE)
+			die("error encoding token: %s\n", stoken_errstr[rc]);
 		rc = write_token_and_pin(buf, NULL, pass);
 		if (rc != ERR_NONE)
 			die("rcfile: error writing new token: %s\n",
