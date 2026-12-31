@@ -72,7 +72,7 @@ ui_DATA			= gui/tokencode-small.ui \
 endif
 
 dist_doc_DATA		= examples/libstoken-test.c examples/sdtid-test.pl \
-			  README.md
+			  README.md COPYING.CTKIP
 
 dist_noinst_SCRIPTS	= autogen.sh
 
@@ -119,6 +119,7 @@ winpkg: $(bin_PROGRAMS)
 	rm -rf winpkg
 	mkdir winpkg
 	cp .libs/stoken.exe winpkg/
+	cp $(srcdir)/COPYING.CTKIP winpkg/
 if ENABLE_GUI
 	cp .libs/stoken-gui.exe winpkg/
 	cp `./win32deps.pl .libs/stoken-gui.exe` winpkg/
