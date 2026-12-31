@@ -37,6 +37,15 @@
 #include <nettle/rsa.h>
 #include <nettle/sha1.h>
 #include <nettle/sha2.h>
+#include <nettle/version.h>
+
+#if NETTLE_VERSION_MAJOR < 4
+#define stc_sha1_digest(ctx, out)   sha1_digest(ctx, SHA1_DIGEST_SIZE, out)
+#define stc_sha256_digest(ctx, out) sha256_digest(ctx, SHA256_DIGEST_SIZE, out)
+#else
+#define stc_sha1_digest(ctx, out)   sha1_digest(ctx, out)
+#define stc_sha256_digest(ctx, out) sha256_digest(ctx, out)
+#endif
 
 #include "stoken-internal.h"
 
@@ -94,7 +103,7 @@ void stc_sha1_hash(uint8_t *out, ...)
 		sha1_update(&md, in_len, in);
 	}
 	va_end(ap);
-	sha1_digest(&md, out);
+	stc_sha1_digest(&md, out);
 }
 
 void stc_sha256_hash(uint8_t *out, ...)
@@ -114,7 +123,7 @@ void stc_sha256_hash(uint8_t *out, ...)
 		sha256_update(&md, in_len, in);
 	}
 	va_end(ap);
-	sha256_digest(&md, out);
+	stc_sha256_digest(&md, out);
 }
 
 int stc_b64_encode(const uint8_t *in,  unsigned long len,

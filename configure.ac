@@ -198,8 +198,8 @@ if test "$with_tomcrypt" != no -a "$with_nettle" != yes; then
 fi
 
 if test -z "$CRYPTO_BACKEND" -a "$with_nettle" != no -a "$with_tomcrypt" != yes; then
-	PKG_CHECK_MODULES(NETTLE, [nettle >= 2.4])
-	PKG_CHECK_MODULES(HOGWEED, [hogweed >= 2.4])
+	PKG_CHECK_MODULES(NETTLE, [nettle >= 3.1])
+	PKG_CHECK_MODULES(HOGWEED, [hogweed >= 3.1])
 	PKG_CHECK_MODULES(GMP, [gmp >= 6.0])
 	deps="nettle, hogweed, gmp"
 	AC_SUBST(DEPS_PC, [$deps])
