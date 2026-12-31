@@ -117,7 +117,7 @@ Note that GNU libtool is called <code>glibtool</code> to avoid collisions
 with Apple's libtool program:
 
     export LIBTOOL=glibtool
-    git clone git://github.com/cernekee/stoken
+    git clone https://github.com/stoken-dev/stoken
     cd stoken
     ./autogen.sh
     ./configure
@@ -141,7 +141,7 @@ dependencies:
 
 #### Compiling
 
-    git clone git://github.com/cernekee/stoken
+    git clone https://github.com/stoken-dev/stoken
     cd stoken
     ./autogen.sh
     mingw32-configure
@@ -164,6 +164,10 @@ Several items are known to be missing or broken on the Windows build:
 ## Misc
 
 Author: Kevin Cernekee &lt;cernekee@gmail.com&gt;
+
+Maintainers:
+ - Kevin Cernekee &lt;cernekee@gmail.com&gt;
+ - Soren Hansen &lt;sorenisanerd@gmail.com&gt;
 
 License: LGPLv2.1+
 
